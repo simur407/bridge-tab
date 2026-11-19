@@ -201,6 +201,38 @@ func postResetProtocol(c *fiber.Ctx) error {
 	return c.Redirect(target, fiber.StatusSeeOther)
 }
 
+func postResetProtocolHands(c *fiber.Ctx) error {
+	s := newStores(c)
+	tournament, err := loadTournament(c, s)
+	if err != nil {
+		return err
+	}
+	reveal := c.FormValue("reveal") == "1"
+	form, err := loadProtocolForm(c, s, tournament)
+	if err != nil {
+		return err
+	}
+	data := pageData(tournament)
+	data["Reveal"] = reveal
+	data["Protocol"] = form
+	if !form.Found {
+		return reject(c, "protocol", data, fmt.Errorf("protokół nie istnieje"))
+	}
+
+	cmd := tournament_cmd.ResetBoardHandsCommand{
+		TournamentId: tournament.Id,
+		BoardNo:      form.BoardNo,
+	}
+	if err := cmd.Execute(s.tournament); err != nil {
+		return reject(c, "protocol", data, err)
+	}
+	target := protocolPath(tournament.Id, form.BoardNo)
+	if reveal {
+		target += "?reveal=1"
+	}
+	return c.Redirect(target, fiber.StatusSeeOther)
+}
+
 func protocolsPage(s stores, tournament *tournament_domain.TournamentDto, reveal bool) (fiber.Map, error) {
 	protocols, err := (&tournament_query.ListBoardProtocolsQuery{TournamentId: tournament.Id}).Execute(s.boards)
 	if err != nil {

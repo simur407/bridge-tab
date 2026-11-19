@@ -25,9 +25,16 @@
   <p class="hint">Format: AT985.QJ32.AT.543 (♠♥♦♣).</p>
   <button type="submit">{{ if .Protocol.HandsSet }}Popraw karty{{ else }}Zapisz karty{{ end }}</button>
 </form>
+{{ if .Protocol.HandsSet }}
+<form method="post" action="{{ base }}/tournaments/{{ .TournamentId }}/protocols/{{ .Protocol.BoardNo }}/hands/reset" class="noprint" onsubmit="return confirm('Zresetować karty? Usunie zarejestrowane ręce z tego protokołu.')">
+  <input type="hidden" name="csrf" value="{{ .CSRF }}">
+  {{ if .Reveal }}<input type="hidden" name="reveal" value="1">{{ end }}
+  <button type="submit">Resetuj karty</button>
+</form>
+{{ end }}
 <form method="post" action="{{ base }}/tournaments/{{ .TournamentId }}/protocols/{{ .Protocol.BoardNo }}/reset" class="noprint" onsubmit="return confirm('Zresetować rozdanie? Usunie wszystkie wyniki tego rozdania.')">
   <input type="hidden" name="csrf" value="{{ .CSRF }}">
   {{ if .Reveal }}<input type="hidden" name="reveal" value="1">{{ end }}
-  <button type="submit">Reset</button>
+  <button type="submit">Resetuj wyniki</button>
 </form>
 {{ end }}
