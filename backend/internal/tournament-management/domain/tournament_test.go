@@ -791,6 +791,37 @@ func TestSetBoardHandsMissingProtocol(t *testing.T) {
 	assertError(t, err, ErrNoSuchBoardProtocol)
 }
 
+func TestResetBoardHands(t *testing.T) {
+	Tournament := CreateTournament(id, "name")
+	assertNoError(t, Tournament.CreateBoardProtocol(1, None))
+	assertNoError(t, Tournament.SetBoardHands(1, allSpades, allHearts, allDiamonds, allClubs, false))
+	Tournament.Commit()
+
+	assertNoError(t, Tournament.ResetBoardHands(1))
+	assertEvent(t, Tournament.GetEvents(), BoardProtocolHandsSet{
+		TournamentId: id,
+		BoardNo:      1,
+	})
+	if Tournament.State.BoardProtocols[0].HandsComplete() {
+		t.Fatal("expected hands cleared")
+	}
+}
+
+func TestResetBoardHandsAlreadyEmpty(t *testing.T) {
+	Tournament := CreateTournament(id, "name")
+	assertNoError(t, Tournament.CreateBoardProtocol(1, None))
+	Tournament.Commit()
+
+	assertNoError(t, Tournament.ResetBoardHands(1))
+	assertNoEvents(t, Tournament.GetEvents())
+}
+
+func TestResetBoardHandsMissingProtocol(t *testing.T) {
+	Tournament := CreateTournament(id, "name")
+	err := Tournament.ResetBoardHands(1)
+	assertError(t, err, ErrNoSuchBoardProtocol)
+}
+
 func TestRemoveTournamentWithTables(t *testing.T) {
 	Tournament := CreateTournament(id, "name")
 	var tableId TableId = "table"

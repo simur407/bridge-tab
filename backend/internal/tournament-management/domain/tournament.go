@@ -798,6 +798,34 @@ func (t *Tournament) SetBoardHands(boardNo int, north, east, south, west string,
 	return nil
 }
 
+func (t *Tournament) ResetBoardHands(boardNo int) error {
+	if t.State.removed {
+		return ErrTournamentRemoved
+	}
+
+	protocolIndex := slices.IndexFunc(t.State.BoardProtocols, func(bp *BoardProtocol) bool {
+		return bp.BoardNo == boardNo
+	})
+	if protocolIndex == -1 {
+		return ErrNoSuchBoardProtocol
+	}
+
+	protocol := t.State.BoardProtocols[protocolIndex]
+	if protocol.North == "" && protocol.East == "" && protocol.South == "" && protocol.West == "" {
+		return nil
+	}
+
+	protocol.North = ""
+	protocol.East = ""
+	protocol.South = ""
+	protocol.West = ""
+	t.events = append(t.events, BoardProtocolHandsSet{
+		TournamentId: t.State.Id,
+		BoardNo:      boardNo,
+	})
+	return nil
+}
+
 func (t *Tournament) CreateSet(setId SetId, label string, boardNos []int) error {
 	if t.State.removed {
 		return ErrTournamentRemoved
