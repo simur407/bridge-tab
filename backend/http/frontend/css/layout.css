@@ -656,7 +656,8 @@ h3 {
 .team-play .hand-summary-cards {
   margin-top: 0.2rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.45;
 }

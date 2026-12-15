@@ -130,11 +130,11 @@ func TestPlayForDeal(t *testing.T) {
 
 func TestVulLabel(t *testing.T) {
 	cases := map[string]string{
-		"":     "brak",
-		"None": "brak",
+		"":     "-",
+		"None": "-",
 		"NS":   "NS",
 		"EW":   "EW",
-		"Both": "obie",
+		"Both": "NS, EW",
 	}
 	for in, want := range cases {
 		if got := vulLabel(in); got != want {
@@ -156,10 +156,10 @@ func TestToBoardViewsVulnerability(t *testing.T) {
 	if boards[1].NsVulnerable || !boards[1].EwVulnerable || boards[1].VulnerableLabel != "EW" {
 		t.Fatalf("EW board %+v", boards[1])
 	}
-	if !boards[2].NsVulnerable || !boards[2].EwVulnerable || boards[2].VulnerableLabel != "obie" {
+	if !boards[2].NsVulnerable || !boards[2].EwVulnerable || boards[2].VulnerableLabel != "NS, EW" {
 		t.Fatalf("Both board %+v", boards[2])
 	}
-	if boards[3].NsVulnerable || boards[3].EwVulnerable || boards[3].VulnerableLabel != "brak" {
+	if boards[3].NsVulnerable || boards[3].EwVulnerable || boards[3].VulnerableLabel != "-" {
 		t.Fatalf("None board %+v", boards[3])
 	}
 }
