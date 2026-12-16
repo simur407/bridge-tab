@@ -580,9 +580,9 @@ func vulLabel(value string) string {
 	case "EW":
 		return "EW"
 	case "Both":
-		return "obie"
+		return "NS, EW"
 	default:
-		return "brak"
+		return "-"
 	}
 }
 

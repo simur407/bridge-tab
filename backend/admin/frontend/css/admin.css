@@ -203,7 +203,10 @@ input.hand-input {
 }
 
 @media print {
-  .nav, .noprint {
+  .nav,
+  .noprint,
+  .umpire-stack,
+  .umpire-note {
     display: none;
   }
 

@@ -256,10 +256,7 @@
     }
     html += "</div>";
     titleEl.innerHTML =
-      '<span class="cards-heading-label">Podsumowanie</span>' +
-      '<span class="cards-heading-seats">' +
-      seatsProgressHtml(seats.length) +
-      "</span>";
+      '<span class="cards-heading-label">Podsumowanie</span>';
     countEl.innerHTML = "Sprawdź karty przed zapisem.";
     gridEl.innerHTML = html;
     setHidden(backBtn, false);

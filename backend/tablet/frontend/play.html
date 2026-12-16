@@ -38,23 +38,29 @@
     {{ range .Boards }}
     {{ if $.CanRegister }}
     <a class="board {{ if .Recorded }}done{{ end }}{{ if .NsVulnerable }} vul-n vul-s{{ end }}{{ if .EwVulnerable }} vul-e vul-w{{ end }}" href="{{ base }}/play/boards/{{ .DealNo }}">
-      <span class="board-no">{{ .DealNo }}</span>
-      <span class="board-vul">{{ .VulnerableLabel }}</span>
       {{ if .Recorded }}
       <span class="board-mark">rozegrane</span>
       {{ else }}
       <span class="board-mark">wpisz</span>
       {{ end }}
+      <span class="board-no">{{ .DealNo }}</span>
+      <span class="board-vul">{{ if .VulnerableLabel }}
+        <span class="board-vul-title">Po partii:</span>
+        <span class="board-vul-side">{{ .VulnerableLabel }}</span>
+      {{ end }}</span>
     </a>
     {{ else }}
     <div class="board {{ if .Recorded }}done{{ end }}{{ if .NsVulnerable }} vul-n vul-s{{ end }}{{ if .EwVulnerable }} vul-e vul-w{{ end }}">
-      <span class="board-no">{{ .DealNo }}</span>
-      <span class="board-vul">{{ .VulnerableLabel }}</span>
       {{ if .Recorded }}
       <span class="board-mark">rozegrane</span>
       {{ else }}
       <span class="board-mark">nierozgrane</span>
       {{ end }}
+      <span class="board-no">{{ .DealNo }}</span>
+      <span class="board-vul">{{ if .VulnerableLabel }}
+        <span class="board-vul-title">Po partii:</span>
+        <span class="board-vul-side">{{ .VulnerableLabel }}</span>
+      {{ end }}</span>
     </div>
     {{ end }}
     {{ end }}
